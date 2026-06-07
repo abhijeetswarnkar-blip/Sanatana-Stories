@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanatana Stories — सनातन कथामृत</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1A1240;
+  --cream:#FFFBF5;
+  --cream2:#FFF8F0;
+  --cream3:#F7F3ED;
+  --saffron:#D94F1E;
+  --saffron2:#F5A623;
+  --gold:#C4813A;
+  --violet:#7B6FBB;
+  --border:#E8D8C0;
+  --border2:#EFE4D4;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cream3);}
+::-webkit-scrollbar-thumb{background:var(--violet);}
+
+/* STRIP */
+.strip{background:#1A1240;padding:7px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #D94F1E;}
+.strip-verse{font-size:12px;color:#9B90CC;font-style:italic;letter-spacing:0.3px;}
+.strip-links{display:flex;gap:18px;}
+.strip-links a{font-size:11px;color:#C8BFEE;display:flex;align-items:center;gap:4px;text-decoration:none;letter-spacing:0.5px;font-family:'Cinzel',serif;transition:color 0.2s;}
+.strip-links a:hover{color:#F5A623;}
+
+/* NAV */
+.nav{background:var(--cream);border-bottom:2px solid var(--ink);padding:0 28px;display:flex;align-items:stretch;justify-content:space-between;}
+.logo-wrap{padding:13px 0;display:flex;flex-direction:column;justify-content:center;}
+.logo{font-family:'Cinzel',serif;font-weight:700;font-size:21px;color:var(--ink);line-height:1.1;}
+.logo span{color:var(--saffron);}
+.logo-dev{font-size:10px;letter-spacing:3.5px;color:#9B7A5A;font-family:'EB Garamond',serif;font-style:italic;margin-top:3px;display:block;}
+.nav-links{display:flex;list-style:none;}
+.nav-item{padding:0 15px;border-left:1px solid var(--border2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.18s;gap:2px;}
+.nav-item:hover{border-bottom-color:var(--saffron);background:var(--cream2);}
+.nav-item:last-child{border-right:1px solid var(--border2);}
+.nav-skt{font-family:'Cinzel',serif;font-size:11.5px;color:var(--ink);font-weight:600;}
+.nav-en{font-size:10px;color:var(--saffron);font-style:italic;}
+
+/* HERO */
+.hero{background:#1A1240;padding:52px 28px 0;text-align:center;position:relative;overflow:hidden;}
+.hero-rings{position:absolute;top:50%;left:50%;pointer-events:none;}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.04);transform:translate(-50%,-50%);}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2.5px;color:#7B6FBB;font-style:italic;margin-bottom:18px;position:relative;z-index:1;animation:fadeUp 0.7s ease 0.1s both;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:28px;height:1px;background:#3D3480;}
+.hero-h1{font-family:'Cinzel',serif;font-size:38px;font-weight:700;color:#F5EDD8;line-height:1.15;margin-bottom:10px;position:relative;z-index:1;animation:fadeUp 0.7s ease 0.25s both;}
+.hero-h1 em{color:#F5A623;font-style:normal;}
+.hero-sub{font-size:18px;color:#C8BFEE;font-style:italic;margin-bottom:18px;position:relative;z-index:1;animation:fadeUp 0.7s ease 0.4s both;}
+.hero-desc{font-size:14.5px;color:#7B6FBB;max-width:460px;margin:0 auto 30px;line-height:1.8;position:relative;z-index:1;animation:fadeUp 0.7s ease 0.55s both;}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-bottom:44px;position:relative;z-index:1;animation:fadeUp 0.7s ease 0.7s both;}
+.btn-p{background:#D94F1E;color:#FFFBF5;border:none;padding:13px 28px;font-size:12.5px;font-family:'Cinzel',serif;font-weight:600;cursor:pointer;letter-spacing:0.8px;transition:background 0.2s;}
+.btn-p:hover{background:#C04418;}
+.btn-g{background:transparent;color:#E8E0FF;border:1.5px solid #3D3480;padding:13px 28px;font-size:12.5px;font-family:'Cinzel',serif;cursor:pointer;letter-spacing:0.8px;transition:all 0.2s;}
+.btn-g:hover{border-color:#7B6FBB;color:#fff;}
+.hero-wave{height:40px;overflow:hidden;position:relative;z-index:1;}
+.hero-wave svg{width:100%;height:100%;display:block;}
+
+/* TILES */
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid var(--border2);background:var(--cream);}
+.tile{padding:18px 8px 15px;text-align:center;border-right:1px solid var(--border2);cursor:pointer;transition:all 0.18s;position:relative;}
+.tile:last-child{border-right:none;}
+.tile::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2.5px;background:var(--saffron);transform:scaleX(0);transition:transform 0.2s;}
+.tile:hover{background:var(--cream2);}
+.tile:hover::after{transform:scaleX(1);}
+.tile i{font-size:18px;color:var(--saffron);margin-bottom:7px;display:block;}
+.tile-skt{font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.tile-en{font-size:10.5px;color:#9B7A5A;font-style:italic;}
+
+/* QUOTE BAND */
+.qband{background:#1A1240;padding:20px 40px;text-align:center;border-top:3px solid #D94F1E;}
+.qband-text{font-size:17px;color:#F5EDD8;font-style:italic;line-height:1.65;margin-bottom:6px;transition:opacity 0.35s;}
+.qband-src{font-size:10px;letter-spacing:2.5px;color:#4A3F80;font-family:'Cinzel',serif;transition:opacity 0.35s;}
+
+/* SECTIONS */
+.sec{padding:0 0 36px;}
+.sec.alt{background:var(--cream3);}
+.sec.dark{background:#1A1240;}
+.sec.violet{background:#F5F2FF;}
+.sec.saffron{background:#FFF4E8;}
+.sec-head{padding:30px 28px 16px;display:flex;align-items:flex-end;justify-content:space-between;}
+.sec-title{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.sec.dark .sec-title{color:#F5EDD8;}
+.sec-sub{font-size:13px;color:#9B7A5A;font-style:italic;}
+.sec.dark .sec-sub{color:#5A5080;}
+.sec-cta{font-size:12px;font-family:'Cinzel',serif;color:var(--saffron);letter-spacing:0.5px;border:1.5px solid var(--saffron);padding:8px 16px;cursor:pointer;white-space:nowrap;transition:all 0.2s;}
+.sec-cta:hover{background:var(--saffron);color:var(--cream);}
+.sec.dark .sec-cta{color:#F5A623;border-color:#F5A623;}
+.sec.dark .sec-cta:hover{background:#F5A623;color:#1A1240;}
+
+/* ARTICLES */
+.art-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;padding:0 28px;}
+.art-hero{background:#1A1240;padding:28px;cursor:pointer;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;border-left:3px solid #D94F1E;transition:transform 0.25s;}
+.art-hero:hover{transform:translateY(-2px);}
+.art-wm{position:absolute;top:-8px;right:10px;font-size:100px;opacity:0.04;line-height:1;color:#fff;font-family:'Cinzel',serif;pointer-events:none;}
+.art-tag{font-size:10px;letter-spacing:2.5px;color:#D94F1E;text-transform:uppercase;margin-bottom:8px;font-family:'Cinzel',serif;}
+.art-hero-title{font-size:19px;color:#F5EDD8;line-height:1.42;margin-bottom:10px;}
+.art-meta{font-size:11px;color:#4A3F80;font-style:italic;}
+.art-smalls{display:flex;flex-direction:column;gap:12px;}
+.art-s{background:var(--cream);border:1px solid var(--border2);padding:20px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:90px;transition:all 0.2s;border-left:2px solid transparent;}
+.art-s:hover{border-left-color:var(--saffron);border-color:var(--saffron);background:var(--cream2);}
+.art-s-tag{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:7px;font-family:'Cinzel',serif;}
+.art-s-title{font-size:15.5px;color:var(--ink);line-height:1.48;margin-bottom:8px;}
+.art-s-meta{font-size:11px;color:#B8A090;font-style:italic;}
+
+/* TEMPLES */
+.temple-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 28px;}
+.temple-card{background:var(--cream);border:1.5px solid var(--border);padding:22px;cursor:pointer;display:flex;gap:15px;align-items:flex-start;transition:all 0.2s;}
+.temple-card:hover{border-color:var(--saffron);box-shadow:3px 3px 0 #F0E0C8;}
+.temple-ico{width:44px;height:44px;background:#FFF0E8;border:1px solid #F5CDB0;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.temple-ico i{font-size:20px;color:var(--saffron);}
+.temple-name{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.temple-loc{font-size:11.5px;color:#9B7A5A;font-style:italic;margin-bottom:7px;}
+.temple-desc{font-size:13px;color:#5A4030;line-height:1.55;}
+
+/* VIDEOS */
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 28px;}
+.video-card{background:#20185A;padding:24px;cursor:pointer;border:1px solid #2E2568;transition:all 0.25s;position:relative;overflow:hidden;}
+.video-card::before{content:'';position:absolute;inset:0;background:rgba(217,79,30,0.04);opacity:0;transition:opacity 0.25s;}
+.video-card:hover{border-color:#4A3F9A;transform:translateY(-2px);}
+.video-card:hover::before{opacity:1;}
+.v-play{width:38px;height:38px;background:#D94F1E;display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:transform 0.2s;}
+.video-card:hover .v-play{transform:scale(1.1);}
+.v-play i{font-size:14px;color:#fff;margin-left:2px;}
+.v-tag{font-size:10px;color:#5A5080;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;font-family:'Cinzel',serif;}
+.v-title{font-size:15.5px;color:#E8E0FF;line-height:1.5;}
+.v-dur{display:inline-flex;align-items:center;gap:4px;background:#150F40;padding:3px 8px;font-size:10px;color:#4A4078;font-family:'Cinzel',serif;letter-spacing:0.8px;margin-top:12px;}
+
+/* SADHANA */
+.sadhana-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 28px;}
+.sad-card{background:var(--cream);border:1.5px solid #F5DFB8;padding:22px;cursor:pointer;transition:all 0.2s;}
+.sad-card:hover{border-color:var(--saffron);background:var(--cream2);}
+.sad-ico{width:42px;height:42px;background:#FFF0E8;border:1px solid #F5CDB0;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.sad-ico i{font-size:20px;color:var(--saffron);}
+.sad-title{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+.sad-desc{font-size:13px;color:#5A4030;line-height:1.55;}
+
+/* SAGES */
+.sages-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 28px;}
+.sage-card{background:#FDFCFF;border:1.5px solid #E0D8F8;padding:22px;cursor:pointer;transition:all 0.2s;}
+.sage-card:hover{border-color:#7B6FBB;background:#FAF8FF;}
+.sage-top{display:flex;align-items:center;gap:13px;margin-bottom:13px;}
+.sage-av{width:46px;height:46px;background:#1A1240;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:16px;color:#F5A623;font-weight:700;flex-shrink:0;}
+.sage-name{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:var(--ink);}
+.sage-type{font-size:11px;color:#7B6FBB;font-style:italic;margin-top:2px;}
+.sage-quote{font-size:13.5px;color:#3A3060;font-style:italic;line-height:1.65;border-left:3px solid #D94F1E;padding-left:12px;}
+
+/* NEWSLETTER */
+.nl{background:#1A1240;padding:44px 28px;text-align:center;}
+.nl-label{font-family:'Cinzel',serif;font-size:10.5px;letter-spacing:3.5px;color:#3D3480;margin-bottom:14px;}
+.nl-title{font-family:'Cinzel',serif;font-size:26px;font-weight:700;color:#F5EDD8;margin-bottom:8px;line-height:1.25;}
+.nl-sub{font-size:14px;color:#5A5080;font-style:italic;margin-bottom:24px;}
+.nl-row{display:flex;justify-content:center;max-width:420px;margin:0 auto;}
+.nl-in{flex:1;padding:12px 16px;background:transparent;border:1px solid #2B2068;border-right:none;color:#C8BFEE;font-family:'EB Garamond',serif;font-size:14px;outline:none;}
+.nl-in::placeholder{color:#3D3480;}
+.nl-in:focus{border-color:#4A3F80;}
+.nl-btn{padding:12px 20px;background:#D94F1E;color:#FFFBF5;border:none;font-family:'Cinzel',serif;font-size:11.5px;font-weight:600;letter-spacing:1px;cursor:pointer;transition:background 0.2s;}
+.nl-btn:hover{background:#C04418;}
+
+/* FOOTER */
+.footer-wrap{background:#120D30;}
+.footer-main{padding:40px 28px 28px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;border-bottom:1px solid #2A2060;}
+.f-brand .f-logo{font-family:'Cinzel',serif;font-size:19px;color:#F5EDD8;font-weight:700;margin-bottom:4px;}
+.f-brand .f-logo span{color:#D94F1E;}
+.f-brand .f-tagline{font-size:12.5px;color:#7B6FBB;font-style:italic;margin-bottom:16px;line-height:1.6;}
+.f-socials{display:flex;gap:10px;}
+.f-social-btn{width:32px;height:32px;border:1px solid #2A2060;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;}
+.f-social-btn:hover{border-color:#D94F1E;background:rgba(217,79,30,0.1);}
+.f-social-btn i{font-size:15px;color:#5A5080;}
+.f-social-btn:hover i{color:#D94F1E;}
+.f-col-title{font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:#D94F1E;letter-spacing:2.5px;margin-bottom:14px;text-transform:uppercase;}
+.f-col-links{display:flex;flex-direction:column;gap:9px;}
+.f-col-links a{font-size:13.5px;color:#C8BFEE;text-decoration:none;cursor:pointer;transition:color 0.18s;display:flex;align-items:center;gap:6px;}
+.f-col-links a:hover{color:#F5EDD8;}
+.f-col-links a i{font-size:13px;color:#3D3480;}
+.footer-bottom{padding:16px 28px;display:flex;align-items:center;justify-content:space-between;}
+.f-copy{font-size:12px;color:#3D3480;font-style:italic;}
+.f-bottom-links{display:flex;gap:20px;}
+.f-bottom-links span{font-size:12px;color:#3D3480;cursor:pointer;transition:color 0.18s;}
+.f-bottom-links span:hover{color:#7B6FBB;}
+
+/* DIVIDERS */
+.div{display:flex;align-items:center;gap:12px;padding:0 28px 28px;}
+.dline{flex:1;height:1px;background:var(--border);}
+.dsym{font-size:14px;color:var(--saffron);letter-spacing:3px;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-verse">॥ तमसो मा ज्योतिर्गमय — Lead us from darkness into light ॥</div>
+  <div class="strip-links">
+    <a href="#"><i class="ti ti-brand-youtube"></i> YouTube</a>
+    <a href="#"><i class="ti ti-brand-instagram"></i> Instagram</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo-wrap">
+    <div class="logo">Sanatana <span>Stories</span></div>
+    <div class="logo-dev">सनातन कथामृत</div>
+  </div>
+  <ul class="nav-links">
+    <li class="nav-item"><span class="nav-skt">ज्ञानामृत</span><span class="nav-en">Articles</span></li>
+    <li class="nav-item"><span class="nav-skt">तीर्थयात्रा</span><span class="nav-en">Temples</span></li>
+    <li class="nav-item"><span class="nav-skt">कथामृत</span><span class="nav-en">Videos</span></li>
+    <li class="nav-item"><span class="nav-skt">साधना</span><span class="nav-en">Practice</span></li>
+    <li class="nav-item"><span class="nav-skt">ऋषि-वाणी</span><span class="nav-en">Sages</span></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-rings">
+    <div class="ring" style="width:520px;height:520px;"></div>
+    <div class="ring" style="width:360px;height:360px;"></div>
+    <div class="ring" style="width:220px;height:220px;"></div>
+  </div>
+  <div class="hero-eyebrow">सत्यं शिवं सुन्दरम्</div>
+  <h1 class="hero-h1">Ancient Wisdom. <em>Living Stories.</em></h1>
+  <p class="hero-sub">The eternal flame of Sanatana Dharma, burning for you</p>
+  <p class="hero-desc">From the hymns of the Rig Veda to the walls of ancient temples — every story, every sage, every stone has something to tell.</p>
+  <div class="hero-btns">
+    <button class="btn-p">Begin the Journey</button>
+    <button class="btn-g"><i class="ti ti-brand-youtube" style="margin-right:6px;font-size:13px;vertical-align:-1px;"></i>Watch on YouTube</button>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 800 40" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 C133,0 267,32 400,20 C533,8 667,36 800,10 L800,40 Z" fill="#FFFBF5"/></svg></div>
+</div>
+
+<!-- TILES -->
+<div class="tiles">
+  <div class="tile"><i class="ti ti-book"></i><div class="tile-skt">ज्ञानामृत</div><div class="tile-en">Articles</div></div>
+  <div class="tile"><i class="ti ti-building-arch"></i><div class="tile-skt">तीर्थयात्रा</div><div class="tile-en">Temples</div></div>
+  <div class="tile"><i class="ti ti-player-play"></i><div class="tile-skt">कथामृत</div><div class="tile-en">Videos</div></div>
+  <div class="tile"><i class="ti ti-sun"></i><div class="tile-skt">साधना</div><div class="tile-en">Practice</div></div>
+  <div class="tile"><i class="ti ti-feather"></i><div class="tile-skt">ऋषि-वाणी</div><div class="tile-en">Sages</div></div>
+</div>
+
+<!-- QUOTE BAND -->
+<div class="qband">
+  <div class="qband-text" id="qt">"The soul is neither born, nor does it die — it is unborn, eternal, ever-existing and primeval."</div>
+  <div class="qband-src" id="qs">BHAGAVAD GITA · 2.20</div>
+</div>
+
+<!-- 1. JNANAMRITA -->
+<div class="sec reveal" id="s1">
+  <div class="sec-head">
+    <div><div class="sec-title">ज्ञानामृत</div><div class="sec-sub">Nectar of knowledge — deep dives into Dharma, myth &amp; Vedic thought</div></div>
+    <div class="sec-cta">All articles →</div>
+  </div>
+  <div class="art-grid">
+    <div class="art-hero">
+      <div class="art-wm">ॐ</div>
+      <div class="art-tag">Vedas · Creation</div>
+      <div class="art-hero-title">What the Nasadiya Sukta reveals about creation — before time itself began</div>
+      <div class="art-meta">8 min read · ज्ञानामृत</div>
+    </div>
+    <div class="art-smalls">
+      <div class="art-s">
+        <div><div class="art-s-tag">Mahabharata · Dharma</div><div class="art-s-title">The 18 days of Kurukshetra — a war not of kingdoms, but of righteousness itself</div></div>
+        <div class="art-s-meta">12 min read · ज्ञानामृत</div>
+      </div>
+      <div class="art-s">
+        <div><div class="art-s-tag">Cosmology · Time</div><div class="art-s-title">The four ages of Dharma — from Satya Yuga to Kali, and what it means for us</div></div>
+        <div class="art-s-meta">10 min read · ज्ञानामृत</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="div reveal"><div class="dline"></div><div class="dsym">✦ ✦ ✦</div><div class="dline"></div></div>
+
+<!-- 2. TIRTHAYATRA -->
+<div class="sec alt reveal" id="s2">
+  <div class="sec-head">
+    <div><div class="sec-title">तीर्थयात्रा</div><div class="sec-sub">Sacred temples of India — stones that have witnessed eternity</div></div>
+    <div class="sec-cta">All temples →</div>
+  </div>
+  <div class="temple-grid">
+    <div class="temple-card">
+      <div class="temple-ico"><i class="ti ti-building-arch"></i></div>
+      <div><div class="temple-name">Kedarnath</div><div class="temple-loc">Uttarakhand · Jyotirlinga</div><div class="temple-desc">Nestled at 3,583 metres, Kedarnath has stood since the Pandava age — destroyed and rebuilt, yet unyielding to time.</div></div>
+    </div>
+    <div class="temple-card">
+      <div class="temple-ico"><i class="ti ti-building-arch"></i></div>
+      <div><div class="temple-name">Brihadeeswarar</div><div class="temple-loc">Thanjavur, Tamil Nadu · Chola marvel</div><div class="temple-desc">Built in 1010 CE, its tower casts no shadow at noon — a mathematical mystery that still baffles engineers today.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="div reveal" style="background:#F7F3ED;"><div class="dline" style="background:#D8C8A8;"></div><div class="dsym">✦ ✦ ✦</div><div class="dline" style="background:#D8C8A8;"></div></div>
+
+<!-- 3. KATHAMRITA -->
+<div class="sec dark reveal" id="s3">
+  <div class="sec-head">
+    <div><div class="sec-title">कथामृत</div><div class="sec-sub">Stories that stir the soul — watch on YouTube</div></div>
+    <div class="sec-cta">All videos →</div>
+  </div>
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="v-play"><i class="ti ti-player-play"></i></div>
+      <div class="v-tag">Mystery · Immortals</div>
+      <div class="v-title">Secrets of the Chiranjeevis — the seven immortals who still walk among us</div>
+      <div class="v-dur"><i class="ti ti-clock" style="font-size:11px;"></i>&nbsp;14 min · Most watched</div>
+    </div>
+    <div class="video-card">
+      <div class="v-play"><i class="ti ti-player-play"></i></div>
+      <div class="v-tag">Shiva · Samudra Manthan</div>
+      <div class="v-title">Why Lord Shiva drank the Halahala — the poison that would have ended all creation</div>
+      <div class="v-dur"><i class="ti ti-clock" style="font-size:11px;"></i>&nbsp;11 min · New release</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. SADHANA -->
+<div class="sec saffron reveal" id="s4">
+  <div class="sec-head">
+    <div><div class="sec-title">साधना</div><div class="sec-sub">Mantras, rituals &amp; the dharmic way of daily living</div></div>
+    <div class="sec-cta">All practices →</div>
+  </div>
+  <div class="sadhana-grid">
+    <div class="sad-card">
+      <div class="sad-ico"><i class="ti ti-music"></i></div>
+      <div class="sad-title">The Mahamrityunjaya Mantra</div>
+      <div class="sad-desc">Meaning, significance, correct pronunciation and the right time to chant this powerful Shiva mantra for healing and liberation.</div>
+    </div>
+    <div class="sad-card">
+      <div class="sad-ico"><i class="ti ti-sun"></i></div>
+      <div class="sad-title">Sandhyavandanam — the daily ritual</div>
+      <div class="sad-desc">The ancient thrice-daily practice of honouring the sun — what it means, how it works, and why it still matters in modern life.</div>
+    </div>
+  </div>
+</div>
+
+<div class="div reveal" style="background:#FFF4E8;"><div class="dline" style="background:#F0D8B0;"></div><div class="dsym">✦ ✦ ✦</div><div class="dline" style="background:#F0D8B0;"></div></div>
+
+<!-- 5. RISHI-VANI -->
+<div class="sec violet reveal" id="s5">
+  <div class="sec-head">
+    <div><div class="sec-title">ऋषि-वाणी</div><div class="sec-sub">Saints, poets, ascetics — voices that echo across centuries</div></div>
+    <div class="sec-cta">All sages →</div>
+  </div>
+  <div class="sages-grid">
+    <div class="sage-card">
+      <div class="sage-top"><div class="sage-av">आ</div><div><div class="sage-name">Adi Shankaracharya</div><div class="sage-type">Philosopher · Advaitin · 8th century</div></div></div>
+      <div class="sage-quote">"Brahma satyam jagan mithya — Brahman is real; the world is appearance. This single truth, understood, dissolves all suffering."</div>
+    </div>
+    <div class="sage-card">
+      <div class="sage-top"><div class="sage-av">मी</div><div><div class="sage-name">Mirabai</div><div class="sage-type">Poet-saint · Bhakta · 16th century</div></div></div>
+      <div class="sage-quote">"I have found my Girdhar Gopal — my heart sings and will not be still. Let the world call it madness; I call it grace."</div>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="nl reveal">
+  <div class="nl-label">JOIN THE SANGHA</div>
+  <div class="nl-title">Stories. Temples. Wisdom.<br>Every week in your inbox.</div>
+  <div class="nl-sub">No noise. Only the eternal.</div>
+  <div class="nl-row">
+    <input class="nl-in" type="email" placeholder="your@email.com">
+    <button class="nl-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer-wrap">
+  <div class="footer-main">
+    <div class="f-brand">
+      <div class="f-logo">Sanatana <span>Stories</span></div>
+      <div class="f-tagline">सनातन धर्मो विजयते<br>The eternal Dharma prevails</div>
+      <div class="f-socials">
+        <div class="f-social-btn"><i class="ti ti-brand-youtube"></i></div>
+        <div class="f-social-btn"><i class="ti ti-brand-instagram"></i></div>
+        <div class="f-social-btn"><i class="ti ti-brand-x"></i></div>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Explore</div>
+      <div class="f-col-links">
+        <a><i class="ti ti-book"></i>ज्ञानामृत · Articles</a>
+        <a><i class="ti ti-building-arch"></i>तीर्थयात्रा · Temples</a>
+        <a><i class="ti ti-player-play"></i>कथामृत · Videos</a>
+        <a><i class="ti ti-sun"></i>साधना · Practice</a>
+        <a><i class="ti ti-feather"></i>ऋषि-वाणी · Sages</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">Connect</div>
+      <div class="f-col-links">
+        <a><i class="ti ti-brand-youtube"></i>YouTube Channel</a>
+        <a><i class="ti ti-brand-instagram"></i>Instagram</a>
+        <a><i class="ti ti-mail"></i>Newsletter</a>
+        <a><i class="ti ti-rss"></i>RSS Feed</a>
+      </div>
+    </div>
+    <div>
+      <div class="f-col-title">About</div>
+      <div class="f-col-links">
+        <a><i class="ti ti-info-circle"></i>Our Mission</a>
+        <a><i class="ti ti-writing"></i>Write for Us</a>
+        <a><i class="ti ti-shield"></i>Privacy Policy</a>
+        <a><i class="ti ti-file-text"></i>Terms of Use</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2026 Sanatana Stories · All rights reserved</div>
+    <div class="f-bottom-links"><span>Privacy</span><span>Terms</span><span>Contact</span></div>
+  </div>
+</div>
+
+<script>
+const quotes=[
+  {t:'"The soul is neither born, nor does it die — it is unborn, eternal, ever-existing and primeval."',s:'BHAGAVAD GITA · 2.20'},
+  {t:'"Lead me from the unreal to the real, from darkness to light, from death to immortality."',s:'BRIHADARANYAKA UPANISHAD · 1.3.28'},
+  {t:'"Truth is one; the sages speak of it by many names."',s:'RIG VEDA · 1.164.46'},
+];
+let qi=0;
+const qt=document.getElementById('qt'),qs=document.getElementById('qs');
+qt.style.transition='opacity 0.35s';
+qs.style.transition='opacity 0.35s';
+setInterval(()=>{
+  qt.style.opacity='0';qs.style.opacity='0';
+  setTimeout(()=>{qi=(qi+1)%quotes.length;qt.textContent=quotes[qi].t;qs.textContent=quotes[qi].s;qt.style.opacity='1';qs.style.opacity='1';},380);
+},5000);
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');}),{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
